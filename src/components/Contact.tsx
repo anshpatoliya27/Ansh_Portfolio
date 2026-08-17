@@ -2,7 +2,15 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { FiMail, FiLinkedin, FiInstagram, FiGithub, FiSend, FiCopy, FiCheck } from "react-icons/fi";
+import { FiMail, FiLinkedin, FiInstagram, FiGithub, FiSend, FiCopy, FiCheck, FiDownload, FiArrowUpRight } from "react-icons/fi";
+
+const targetOpportunities = [
+  "AI Engineering & Machine Learning Roles",
+  "Full-Stack AI Software Engineering",
+  "AI SaaS & Startup Collaborations",
+  "Hackathon & Competitive Engineering",
+  "Consulting & Technical Prototyping",
+];
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -43,20 +51,23 @@ export default function Contact() {
           >
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-brand-cyan mb-4 text-xs font-mono tracking-widest uppercase shadow-[0_0_15px_rgba(0,240,255,0.1)]">
               <span className="w-2 h-2 rounded-full bg-brand-emerald animate-pulse"></span>
-              TRANSMISSION // REACH OUT
+              GET IN TOUCH // OPPORTUNITIES
             </div>
             <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold font-space-grotesk text-white tracking-tight mb-4">
-              Initialize <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-white to-brand-purple">Communication</span>
+              Have an AI Problem Worth Solving? <br className="hidden sm:inline" />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-white to-brand-purple">
+                Let&apos;s Build Something Intelligent.
+              </span>
             </h2>
-            <p className="text-gray-400 text-sm sm:text-base max-w-xl mx-auto font-light">
-              Have an innovative project in mind, seeking an AI/Full-Stack engineer, or eager to discuss technology? Let&apos;s connect.
+            <p className="text-gray-400 text-sm sm:text-base max-w-xl mx-auto font-light leading-relaxed">
+              Open for AI engineering opportunities, full-stack software development, startup collaborations, and high-impact technical challenges.
             </p>
           </motion.div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
-          {/* Left Column: Direct Links & Info */}
+          {/* Left Column: Direct Channels & Opportunities */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -64,10 +75,10 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-5 space-y-6"
           >
-            {/* Email Card with Copy Button */}
-            <div className="glass-card rounded-3xl p-6 relative overflow-hidden group">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-mono text-gray-500 uppercase tracking-wider">Direct Channel</span>
+            {/* Email Card with Quick Copy */}
+            <div className="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden group">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-xs font-mono text-gray-500 uppercase tracking-wider">Primary Email</span>
                 <button
                   onClick={handleCopyEmail}
                   className="flex items-center gap-1.5 text-xs font-mono text-brand-cyan hover:text-white transition-colors"
@@ -94,7 +105,7 @@ export default function Contact() {
                   <FiMail size={22} />
                 </div>
                 <div>
-                  <span className="text-xs font-mono text-gray-400">Email Address</span>
+                  <span className="text-xs font-mono text-gray-400">Direct Inquiries</span>
                   <p className="text-white font-space-grotesk font-bold text-base sm:text-lg group-hover/mail:text-brand-cyan transition-colors">
                     anshpatoliya8@gmail.com
                   </p>
@@ -102,7 +113,7 @@ export default function Contact() {
               </a>
             </div>
 
-            {/* Social Links Cards */}
+            {/* Social Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <a
                 href="https://www.linkedin.com/in/ansh-patoliya-755345359/"
@@ -114,7 +125,7 @@ export default function Contact() {
                   <FiLinkedin size={18} />
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono text-gray-500 uppercase">Network</span>
+                  <span className="text-[10px] font-mono text-gray-500 uppercase">Connect</span>
                   <p className="text-sm font-space-grotesk font-bold text-white group-hover:text-brand-purple transition-colors">
                     LinkedIn
                   </p>
@@ -131,7 +142,7 @@ export default function Contact() {
                   <FiGithub size={18} />
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono text-gray-500 uppercase">Code</span>
+                  <span className="text-[10px] font-mono text-gray-500 uppercase">Inspect Code</span>
                   <p className="text-sm font-space-grotesk font-bold text-white group-hover:text-brand-cyan transition-colors">
                     GitHub
                   </p>
@@ -155,17 +166,36 @@ export default function Contact() {
                 </div>
               </a>
 
-              <div className="glass-card rounded-2xl p-5 flex items-center gap-3.5 border-brand-emerald/20">
-                <div className="w-10 h-10 rounded-xl bg-brand-emerald/10 border border-brand-emerald/20 flex items-center justify-center text-brand-emerald">
-                  <span className="w-3 h-3 rounded-full bg-brand-emerald animate-pulse"></span>
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                className="glass-card rounded-2xl p-5 flex items-center gap-3.5 hover:border-brand-emerald/40 transition-all duration-300 group"
+              >
+                <div className="w-10 h-10 rounded-xl bg-brand-emerald/10 border border-brand-emerald/20 flex items-center justify-center text-brand-emerald group-hover:scale-110 transition-transform">
+                  <FiDownload size={18} />
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono text-gray-500 uppercase">Status</span>
-                  <p className="text-xs font-mono font-bold text-brand-emerald">
-                    Available for Hire
+                  <span className="text-[10px] font-mono text-gray-500 uppercase">Credentials</span>
+                  <p className="text-sm font-space-grotesk font-bold text-white group-hover:text-brand-emerald transition-colors">
+                    Resume PDF
                   </p>
                 </div>
-              </div>
+              </a>
+            </div>
+
+            {/* Target Collaboration Scope */}
+            <div className="p-6 rounded-3xl bg-white/[0.02] border border-white/5 space-y-3">
+              <h4 className="text-xs font-mono uppercase tracking-wider text-gray-400">
+                Active Areas of Interest:
+              </h4>
+              <ul className="space-y-1.5 text-xs font-mono text-gray-300">
+                {targetOpportunities.map((op, idx) => (
+                  <li key={idx} className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
+                    <span>{op}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </motion.div>
 
@@ -179,10 +209,10 @@ export default function Contact() {
           >
             <div className="glass-panel-glow rounded-3xl p-8 sm:p-10 relative overflow-hidden shadow-2xl">
               <h3 className="text-2xl font-bold font-space-grotesk text-white mb-2">
-                Send Transmission
+                Send Direct Message
               </h3>
-              <p className="text-gray-400 text-sm font-mono mb-8">
-                _protocol // secure message payload
+              <p className="text-gray-400 text-xs sm:text-sm font-mono mb-8">
+                Initiate a conversation about your technical challenges or team opportunities.
               </p>
 
               {formSubmitted ? (
@@ -191,55 +221,55 @@ export default function Contact() {
                     <FiCheck size={24} />
                   </div>
                   <h4 className="text-lg font-space-grotesk font-bold text-white">
-                    Transmission Dispatched Successfully
+                    Message Dispatched Successfully
                   </h4>
                   <p className="text-sm font-mono text-gray-300">
-                    Thank you for reaching out. I will respond to your transmission shortly.
+                    Thank you for reaching out. I will respond to your message promptly.
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
-                    <label htmlFor="name" className="block text-xs font-mono text-gray-400 mb-2 uppercase tracking-wider">
-                      Identity // Name
+                    <label htmlFor="contact-name" className="block text-xs font-mono text-gray-400 mb-2 uppercase tracking-wider">
+                      Your Name / Organization
                     </label>
                     <input
                       type="text"
-                      id="name"
+                      id="contact-name"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Alex Mercer"
+                      placeholder="e.g. Sarah Connor / Anthropic"
                       className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-brand-cyan/60 focus:bg-white/[0.05] transition-all font-mono text-sm"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="email" className="block text-xs font-mono text-gray-400 mb-2 uppercase tracking-wider">
-                      Frequency // Email Address
+                    <label htmlFor="contact-email" className="block text-xs font-mono text-gray-400 mb-2 uppercase tracking-wider">
+                      Your Email Address
                     </label>
                     <input
                       type="email"
-                      id="email"
+                      id="contact-email"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="alex@company.com"
+                      placeholder="sarah@company.com"
                       className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-brand-purple/60 focus:bg-white/[0.05] transition-all font-mono text-sm"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="message" className="block text-xs font-mono text-gray-400 mb-2 uppercase tracking-wider">
-                      Payload // Message Content
+                    <label htmlFor="contact-message" className="block text-xs font-mono text-gray-400 mb-2 uppercase tracking-wider">
+                      Message / Project Details
                     </label>
                     <textarea
-                      id="message"
+                      id="contact-message"
                       rows={4}
                       required
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Discuss project requirements, opportunities, or ideas..."
+                      placeholder="Tell me about the problem you want to solve, the role, or the project idea..."
                       className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-brand-cyan/60 focus:bg-white/[0.05] transition-all font-mono text-sm resize-none"
                     />
                   </div>
@@ -248,7 +278,7 @@ export default function Contact() {
                     type="submit"
                     className="w-full group py-4 bg-white text-black font-space-grotesk font-bold text-sm tracking-wide rounded-xl overflow-hidden transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-[0_0_25px_rgba(255,255,255,0.3)] hover:shadow-[0_0_35px_rgba(0,240,255,0.6)] flex items-center justify-center gap-2"
                   >
-                    <span>Transmit Message</span>
+                    <span>Send Message</span>
                     <FiSend size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                   </button>
                 </form>
@@ -259,12 +289,12 @@ export default function Contact() {
 
         {/* Footer */}
         <div className="mt-28 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-gray-500">
-          <p>© {new Date().getFullYear()} ANSH PATOLIYA. ALL SYSTEMS ONLINE.</p>
+          <p>© {new Date().getFullYear()} ANSH PATOLIYA. AI ENGINEER & SOFTWARE BUILDER.</p>
           <div className="flex items-center gap-4">
-            <span>LOCATION // EARTH</span>
+            <span>ADANI UNIVERSITY, AHMEDABAD</span>
             <span className="text-brand-emerald flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-brand-emerald animate-pulse"></span>
-              99.98% Uptime
+              All Systems Operational
             </span>
           </div>
         </div>

@@ -3,11 +3,16 @@ import CustomCursor from "@/components/CustomCursor";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Philosophy from "@/components/Philosophy";
+import Trajectory from "@/components/Trajectory";
 import Projects from "@/components/Projects";
-import Terminal from "@/components/Terminal";
+import Entrepreneurship from "@/components/Entrepreneurship";
+import Hackathons from "@/components/Hackathons";
+import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
-import Events from "@/components/Events";
-import Certifications from "@/components/Certifications";
+import LiveDeployments from "@/components/LiveDeployments";
+import Terminal from "@/components/Terminal";
+import Education from "@/components/Education";
 import GitHubStats from "@/components/GitHubStats";
 import Resume from "@/components/Resume";
 import Contact from "@/components/Contact";
@@ -23,18 +28,23 @@ export default function Home() {
         <CyberScene />
       </div>
 
-      {/* Floating Header HUD */}
+      {/* Floating Header Navigation */}
       <Navbar />
 
-      {/* Main Interactive Foreground Content */}
+      {/* Structured Portfolio Narrative */}
       <div className="relative z-10 w-full">
         <Hero />
         <About />
+        <Philosophy />
+        <Trajectory />
         <Projects />
-        <Terminal />
+        <Entrepreneurship />
+        <Hackathons />
+        <Experience />
         <Skills />
-        <Events />
-        <Certifications />
+        <LiveDeployments />
+        <Terminal />
+        <Education />
         <GitHubStats />
         <Resume />
         <Contact />
