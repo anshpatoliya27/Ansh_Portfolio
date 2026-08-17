@@ -1,5 +1,3 @@
-import CyberScene from "@/components/canvas/CyberScene";
-import CustomCursor from "@/components/CustomCursor";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -13,26 +11,16 @@ import Skills from "@/components/Skills";
 import LiveDeployments from "@/components/LiveDeployments";
 import Terminal from "@/components/Terminal";
 import Education from "@/components/Education";
-import GitHubStats from "@/components/GitHubStats";
-import Resume from "@/components/Resume";
 import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
-    <main className="w-full relative bg-[#030308] selection:bg-[#00f0ff]/20 selection:text-white min-h-screen">
-      {/* Hardware-Accelerated Smooth Cursor */}
-      <CustomCursor />
-
-      {/* High-Performance 3D WebGL Background Canvas */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
-        <CyberScene />
-      </div>
-
-      {/* Floating Header Navigation */}
+    <main className="w-full relative bg-black text-white min-h-screen">
+      {/* Top Navbar */}
       <Navbar />
 
-      {/* Structured Portfolio Narrative */}
-      <div className="relative z-10 w-full">
+      {/* Structured Sections */}
+      <div className="w-full">
         <Hero />
         <About />
         <Philosophy />
@@ -45,8 +33,6 @@ export default function Home() {
         <LiveDeployments />
         <Terminal />
         <Education />
-        <GitHubStats />
-        <Resume />
         <Contact />
       </div>
     </main>

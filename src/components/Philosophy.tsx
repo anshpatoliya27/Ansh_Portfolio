@@ -1,187 +1,134 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { FiCpu, FiCode, FiLayers, FiTrendingUp, FiCheckSquare, FiZap, FiArrowRight } from "react-icons/fi";
+import { FiCode, FiCpu, FiLayers, FiTrendingUp, FiZap, FiCheckSquare, FiArrowRight } from "react-icons/fi";
 
 const lifecycleSteps = [
-  { step: "01", name: "Idea", desc: "Identify pain points, opportunities, or AI leverage." },
-  { step: "02", name: "Research", desc: "Evaluate architectures, papers, models, & libraries." },
-  { step: "03", name: "Architecture", desc: "Design data flow, schemas, API contracts, & ML pipelines." },
-  { step: "04", name: "Build", desc: "Code models, backend endpoints, and fluid user interfaces." },
-  { step: "05", name: "Test", desc: "Validate accuracy, edge cases, latency, & ergonomics." },
-  { step: "06", name: "Deploy", desc: "Ship to production infrastructure (Vercel, Render, Cloud)." },
-  { step: "07", name: "Improve", desc: "Gather real feedback, inspect telemetry, and iterate." },
+  { step: "01", name: "Idea", desc: "Identify user friction or real-world problem." },
+  { step: "02", name: "Research", desc: "Evaluate architectures, papers, and models." },
+  { step: "03", name: "Architecture", desc: "Define schemas, API contracts, and data flow." },
+  { step: "04", name: "Build", desc: "Develop models, backend logic, and user interfaces." },
+  { step: "05", name: "Test", desc: "Validate model accuracy, latency, and edge cases." },
+  { step: "06", name: "Deploy", desc: "Ship to production infrastructure with CI/CD." },
+  { step: "07", name: "Improve", desc: "Analyze user feedback, monitor telemetry, and iterate." },
 ];
 
-const fullStackPipeline = [
-  { label: "Frontend", sub: "React / Vite / Next.js", color: "border-brand-cyan text-brand-cyan" },
-  { label: "Backend / API", sub: "Node.js / Express / Flask", color: "border-brand-purple text-brand-purple" },
-  { label: "AI / ML Engine", sub: "TensorFlow / LLMs / Groq", color: "border-brand-emerald text-brand-emerald" },
-  { label: "Database", sub: "PostgreSQL / MongoDB / Vectors", color: "border-pink-500 text-pink-500" },
-  { label: "Deployment", sub: "Docker / Vercel / Cloud", color: "border-amber-500 text-amber-500" },
-  { label: "User Product", sub: "Real Problem Solved", color: "border-white text-white" },
+const pipeline = [
+  { label: "Frontend", tech: "React / Next.js / Vite" },
+  { label: "Backend API", tech: "Node.js / Express / Flask" },
+  { label: "AI / ML Engine", tech: "TensorFlow / LLMs / Groq" },
+  { label: "Database", tech: "PostgreSQL / MongoDB" },
+  { label: "Deployment", tech: "Docker / Vercel / Cloud" },
+  { label: "User Product", tech: "Working Live Software" },
 ];
 
-const mindsetPillars = [
+const mindset = [
   {
     title: "Engineering Mindset",
-    icon: <FiCode className="text-brand-cyan" size={22} />,
-    desc: "Writing clean, maintainable, typed, and scalable code that handles real-world complexity.",
+    icon: <FiCode size={18} className="text-zinc-300" />,
+    desc: "Writing clean, type-safe, maintainable code structured to scale gracefully as products evolve.",
   },
   {
     title: "AI & ML Mindset",
-    icon: <FiCpu className="text-brand-purple" size={22} />,
-    desc: "Understanding mathematical representations, embeddings, neural loss, and prompt orchestration.",
+    icon: <FiCpu size={18} className="text-zinc-300" />,
+    desc: "Understanding neural layer functions, loss functions, embedding geometries, and inference constraints.",
   },
   {
     title: "Product Mindset",
-    icon: <FiLayers className="text-brand-emerald" size={22} />,
-    desc: "Focusing on what users actually need, streamlining workflows, and removing friction.",
+    icon: <FiLayers size={18} className="text-zinc-300" />,
+    desc: "Focusing on the end-user experience, ergonomics, micro-interactions, and direct problem-solving value.",
   },
   {
     title: "Entrepreneur Mindset",
-    icon: <FiTrendingUp className="text-pink-500" size={22} />,
-    desc: "Experimenting with SaaS economics, market validation, positioning, and digital distribution.",
+    icon: <FiTrendingUp size={18} className="text-zinc-300" />,
+    desc: "Testing market viability, understanding customer onboarding friction, and building what people need.",
   },
   {
     title: "Execution Velocity",
-    icon: <FiZap className="text-amber-400" size={22} />,
-    desc: "Moving rapidly from conceptual sketch to deployed prototype without getting stuck in theory.",
+    icon: <FiZap size={18} className="text-zinc-300" />,
+    desc: "Moving rapidly from initial concept to a working deployed prototype without getting trapped in analysis paralysis.",
   },
   {
     title: "Project-Driven Learning",
-    icon: <FiCheckSquare className="text-blue-400" size={22} />,
-    desc: "Mastering technologies when they solve a concrete obstacle in an active product build.",
+    icon: <FiCheckSquare size={18} className="text-zinc-300" />,
+    desc: "Mastering new tools and frameworks when they directly serve an active, tangible product build.",
   },
 ];
 
 export default function Philosophy() {
   return (
-    <section id="philosophy" className="py-28 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+    <section id="philosophy" className="py-24 bg-black border-t border-white/[0.08]">
+      <div className="max-w-6xl mx-auto px-6">
         
-        {/* Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-brand-cyan mb-4 text-xs font-mono tracking-widest uppercase shadow-[0_0_15px_rgba(0,240,255,0.1)]">
-              <span className="w-2 h-2 rounded-full bg-brand-cyan animate-pulse"></span>
-              ENGINEERING PHILOSOPHY // HOW I BUILD
-            </div>
-            <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold font-space-grotesk text-white tracking-tight mb-4">
-              I Don&apos;t Just Learn AI. <br className="hidden sm:inline" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-white to-brand-purple">
-                I Build With It.
-              </span>
-            </h2>
-            <p className="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
-              True engineering mastery comes from taking an idea from raw concept through data pipelines, model weights, backend APIs, and deploying it into the hands of real users.
-            </p>
-          </motion.div>
+        {/* Section Header */}
+        <div className="max-w-3xl mb-16">
+          <span className="text-xs font-mono text-zinc-500 uppercase tracking-widest block mb-2">
+            Engineering Approach
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
+            From Idea to Production: How I Build Software.
+          </h2>
+          <p className="text-base text-zinc-400 font-light leading-relaxed">
+            I believe in the complete lifecycle of a software product. AI models alone are not products — they become valuable when integrated with reliable backends, databases, APIs, and intuitive user interfaces.
+          </p>
         </div>
 
-        {/* The Lifecycle Flow */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="mb-16 p-8 rounded-3xl glass-panel relative overflow-hidden"
-        >
-          <h3 className="text-lg font-bold font-space-grotesk text-white mb-2 uppercase tracking-wide flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-brand-emerald"></span>
+        {/* 7-Step Lifecycle Sequence */}
+        <div className="apple-card p-8 mb-8">
+          <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-6 font-mono">
             The 7-Step Product Lifecycle
           </h3>
-          <p className="text-gray-400 text-xs sm:text-sm font-mono mb-8">
-            How every system is conceived, architected, and continuously refined.
-          </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4">
-            {lifecycleSteps.map((item, idx) => (
-              <div
-                key={item.step}
-                className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-brand-cyan/30 transition-colors flex flex-col justify-between group"
-              >
+            {lifecycleSteps.map((s) => (
+              <div key={s.step} className="p-4 rounded-xl bg-zinc-950 border border-white/[0.06] flex flex-col justify-between">
                 <div>
-                  <span className="text-xs font-mono text-brand-cyan font-bold block mb-1">
-                    {item.step}
+                  <span className="text-xs font-mono text-zinc-500 font-bold block mb-1">
+                    {s.step}
                   </span>
-                  <h4 className="text-base font-bold font-space-grotesk text-white group-hover:text-brand-cyan transition-colors mb-2">
-                    {item.name}
+                  <h4 className="text-sm font-bold text-white mb-2">
+                    {s.name}
                   </h4>
                 </div>
-                <p className="text-[11px] font-mono text-gray-400 leading-snug">
-                  {item.desc}
+                <p className="text-[11px] text-zinc-400 font-light leading-snug">
+                  {s.desc}
                 </p>
               </div>
             ))}
           </div>
-        </motion.div>
+        </div>
 
-        {/* Complete Full-Stack Architecture Chain */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="mb-16 p-8 rounded-3xl glass-card relative overflow-hidden"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div>
-              <h3 className="text-lg font-bold font-space-grotesk text-white uppercase tracking-wide">
-                Holistic System Integration
-              </h3>
-              <p className="text-gray-400 text-xs sm:text-sm font-mono mt-1">
-                Connecting modern AI models into comprehensive production architectures.
-              </p>
-            </div>
-            <span className="px-3 py-1 rounded-full bg-brand-purple/10 border border-brand-purple/20 text-brand-purple text-xs font-mono">
-              End-to-End Delivery
-            </span>
-          </div>
+        {/* Full Stack Integration Chain */}
+        <div className="apple-card p-8 mb-8">
+          <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-6 font-mono">
+            End-to-End System Integration
+          </h3>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
-            {fullStackPipeline.map((node, i) => (
-              <div key={node.label} className="flex items-center gap-3">
-                <div className={`px-4 py-3 rounded-2xl bg-[#06060e] border ${node.color} border-opacity-30 shadow-md text-center`}>
-                  <p className="text-xs sm:text-sm font-space-grotesk font-bold text-white">{node.label}</p>
-                  <p className="text-[10px] font-mono text-gray-400 mt-0.5">{node.sub}</p>
-                </div>
-                {i < fullStackPipeline.length - 1 && (
-                  <FiArrowRight className="text-gray-600 hidden lg:block" size={16} />
-                )}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {pipeline.map((item, idx) => (
+              <div key={item.label} className="p-4 rounded-xl bg-zinc-950 border border-white/[0.06] text-center">
+                <p className="text-xs sm:text-sm font-semibold text-white mb-1">{item.label}</p>
+                <p className="text-[10px] font-mono text-zinc-400">{item.tech}</p>
               </div>
             ))}
           </div>
-        </motion.div>
+        </div>
 
-        {/* 6 Mindset Dimensions Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {mindsetPillars.map((pillar, idx) => (
-            <motion.div
-              key={pillar.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="glass-card rounded-2xl p-6 hover:border-white/20 transition-all duration-300 flex flex-col justify-between group"
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  {pillar.icon}
+        {/* 6 Mindset Pillars */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {mindset.map((item, idx) => (
+            <div key={idx} className="apple-card p-6 flex flex-col justify-between">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center">
+                  {item.icon}
                 </div>
-                <h4 className="text-base font-bold font-space-grotesk text-white group-hover:text-brand-cyan transition-colors">
-                  {pillar.title}
+                <h4 className="text-sm font-bold text-white">
+                  {item.title}
                 </h4>
               </div>
-              <p className="text-gray-400 text-xs sm:text-sm font-light leading-relaxed">
-                {pillar.desc}
+              <p className="text-xs text-zinc-400 font-light leading-relaxed">
+                {item.desc}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

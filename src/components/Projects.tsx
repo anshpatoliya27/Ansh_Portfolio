@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { FiGithub, FiExternalLink, FiCpu, FiLayers, FiActivity, FiBarChart2, FiAward, FiFileText, FiArrowRight } from "react-icons/fi";
+import { FiGithub, FiExternalLink, FiCpu, FiLayers, FiActivity, FiBarChart2, FiAward, FiArrowRight, FiFileText } from "react-icons/fi";
 import CaseStudyModal, { CaseStudyData } from "./CaseStudyModal";
 
 const categories = ["All Projects", "AI & Machine Learning", "Full-Stack & SaaS", "Hackathons & Live"];
 
-const projectsData: (CaseStudyData & { displayCategory: string; status: string; metricBadge: string; icon: any; color: string })[] = [
+const projectsData: (CaseStudyData & { displayCategory: string; status: string; metricBadge: string; icon: any })[] = [
   {
     id: "resolvex",
     title: "ResolveX",
@@ -17,10 +16,9 @@ const projectsData: (CaseStudyData & { displayCategory: string; status: string; 
     displayCategory: "Hackathons & Live",
     role: "Team Leader & AI Architect",
     date: "18–19 April 2026",
-    status: "Hackathon Build",
+    status: "Hackathon Lead",
     metricBadge: "Tark Shaastra · Lakshya 2.0",
-    color: "brand-cyan",
-    icon: <FiAward size={22} />,
+    icon: <FiAward size={18} className="text-zinc-300" />,
     problem:
       "Customer support and institutional grievance desks face overwhelming backlogs of unstructured complaints, resulting in slow resolution times, misdirected departments, and lack of actionable resolution drafts.",
     whyBuilt:
@@ -70,8 +68,7 @@ const projectsData: (CaseStudyData & { displayCategory: string; status: string; 
     date: "2024",
     status: "Validated Model",
     metricBadge: "~95% Val Accuracy",
-    color: "brand-purple",
-    icon: <FiCpu size={22} />,
+    icon: <FiCpu size={18} className="text-zinc-300" />,
     problem:
       "Manual quality inspection in agricultural supply chains and retail markets is labor-intensive, subjective, and prone to high rates of perishable produce wastage.",
     whyBuilt:
@@ -104,7 +101,7 @@ const projectsData: (CaseStudyData & { displayCategory: string; status: string; 
       "Exported reusable .keras model integrated with Flask API",
     ],
     learnings:
-      "Deepened understanding of how computer vision models move from Jupyter research environments to packaged models callable over standard HTTP endpoints.",
+      "Deepened understanding of how computer vision models move from research environments to packaged models callable over standard HTTP endpoints.",
     futureRoadmap: ["Edge deployment with TensorFlow Lite on mobile", "Multi-fruit batch scanning", "Defect bounding-box localization"],
     liveUrl: null,
     githubUrl: "https://github.com/anshpatoliya27",
@@ -120,8 +117,7 @@ const projectsData: (CaseStudyData & { displayCategory: string; status: string; 
     date: "2024",
     status: "Live Product",
     metricBadge: "papertradex.online",
-    color: "brand-emerald",
-    icon: <FiActivity size={22} />,
+    icon: <FiActivity size={18} className="text-zinc-300" />,
     problem:
       "Aspiring market participants and students need a realistic, frictionless environment to test trading strategies without risking real financial capital.",
     whyBuilt:
@@ -166,8 +162,7 @@ const projectsData: (CaseStudyData & { displayCategory: string; status: string; 
     date: "2024",
     status: "Full-Stack Build",
     metricBadge: "MERN Stack",
-    color: "pink-500",
-    icon: <FiBarChart2 size={22} />,
+    icon: <FiBarChart2 size={18} className="text-zinc-300" />,
     problem:
       "Modern digital marketing platforms require flexible voucher engines, personalized user profiles, and seamless checkout flows to drive consumer engagement.",
     whyBuilt:
@@ -198,7 +193,7 @@ const projectsData: (CaseStudyData & { displayCategory: string; status: string; 
     ],
     learnings:
       "Solidified best practices in API security, database indexing in MongoDB, and frontend state synchronization.",
-    futureRoadmap: ["Payment gateway integration (Stripe/Razorpay)", "Analytics admin dashboard", "Automated email coupon dispatcher"],
+    futureRoadmap: ["Payment gateway integration", "Analytics admin dashboard", "Automated email coupon dispatcher"],
     liveUrl: null,
     githubUrl: "https://github.com/anshpatoliya27",
   },
@@ -209,12 +204,11 @@ const projectsData: (CaseStudyData & { displayCategory: string; status: string; 
     tagline: "SaaS concept utilizing AI to transform static restaurant menus into structured, responsive QR-accessible digital experiences.",
     category: "AI SaaS / Product",
     displayCategory: "Full-Stack & SaaS",
-    role: "Product Architect & Founder",
+    role: "Product Architect",
     date: "2025",
     status: "Product Concept",
     metricBadge: "AI SaaS Prototype",
-    color: "brand-cyan",
-    icon: <FiCpu size={22} />,
+    icon: <FiCpu size={18} className="text-zinc-300" />,
     problem:
       "Independent restaurants struggle with paper menu reprint costs, static pricing, lack of allergen filtering, and the tedious friction of manually creating digital menus.",
     whyBuilt:
@@ -245,8 +239,8 @@ const projectsData: (CaseStudyData & { displayCategory: string; status: string; 
       "Validated SaaS product concept for hospitality tech",
     ],
     learnings:
-      "Deepened perspective on B2B SaaS thinking: technical capability is only 20% of the battle; customer onboarding ease and reliability dictate product success.",
-    futureRoadmap: ["Direct table ordering & POS integration", "Multi-language instant translation for tourists", "Dynamic pricing based on demand/inventory"],
+      "Deepened perspective on B2B SaaS thinking: customer onboarding ease and reliability dictate product success.",
+    futureRoadmap: ["Direct table ordering & POS integration", "Multi-language instant translation", "Dynamic demand pricing"],
     liveUrl: null,
     githubUrl: "https://github.com/anshpatoliya27",
   },
@@ -257,12 +251,11 @@ const projectsData: (CaseStudyData & { displayCategory: string; status: string; 
     tagline: "Product experiment focused on habit formation, streak dynamics, and minimal friction tracking.",
     category: "Product / UX",
     displayCategory: "Hackathons & Live",
-    role: "Product Developer & Creator",
+    role: "Product Developer",
     date: "2024",
     status: "Live Product",
     metricBadge: "riseloop.site",
-    color: "amber-400",
-    icon: <FiActivity size={22} />,
+    icon: <FiActivity size={18} className="text-zinc-300" />,
     problem:
       "Traditional habit trackers are bloated with complex forms and notifications, causing users to abandon their consistency tracking within 14 days.",
     whyBuilt:
@@ -307,8 +300,7 @@ const projectsData: (CaseStudyData & { displayCategory: string; status: string; 
     date: "2024 – Present",
     status: "Live Initiative",
     metricBadge: "sitepeak.in",
-    color: "brand-cyan",
-    icon: <FiLayers size={22} />,
+    icon: <FiLayers size={18} className="text-zinc-300" />,
     problem:
       "Small businesses and startups struggle to establish modern, high-performance web presences with integrated AI tools and search visibility.",
     whyBuilt:
@@ -349,12 +341,11 @@ const projectsData: (CaseStudyData & { displayCategory: string; status: string; 
     tagline: "Modern luxury product presentation and web experience for a sustainable lab-grown diamond enterprise.",
     category: "Web Engineering",
     displayCategory: "Hackathons & Live",
-    role: "Frontend Engineer & Web Developer",
+    role: "Frontend Engineer",
     date: "2024",
     status: "Live Product",
     metricBadge: "greenlab.diamonds",
-    color: "brand-emerald",
-    icon: <FiExternalLink size={22} />,
+    icon: <FiExternalLink size={18} className="text-zinc-300" />,
     problem:
       "Luxury sustainable diamond brands require exceptional visual aesthetics, diamond education clarity, and seamless mobile responsiveness to build buyer trust.",
     whyBuilt:
@@ -398,8 +389,7 @@ const projectsData: (CaseStudyData & { displayCategory: string; status: string; 
     date: "2025",
     status: "Architecture Concept",
     metricBadge: "ML Intelligence",
-    color: "pink-500",
-    icon: <FiCpu size={22} />,
+    icon: <FiCpu size={18} className="text-zinc-300" />,
     problem:
       "Static pricing and generic product recommendations in e-commerce result in missed revenue opportunities and suboptimal conversion rates.",
     whyBuilt:
@@ -446,162 +436,124 @@ export default function Projects() {
       : projectsData.filter((p) => p.displayCategory === activeCategory || p.category.includes(activeCategory));
 
   return (
-    <section id="projects" className="py-28 relative overflow-hidden">
-      {/* Background Glows */}
-      <div className="absolute top-[20%] right-[-10%] w-[500px] h-[500px] bg-brand-cyan/10 blur-[180px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-[10%] left-[-10%] w-[500px] h-[500px] bg-brand-purple/10 blur-[180px] rounded-full pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+    <section id="projects" className="py-24 bg-black border-t border-white/[0.08]">
+      <div className="max-w-6xl mx-auto px-6">
         
         {/* Header */}
-        <div className="flex flex-col items-center text-center mb-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-brand-cyan mb-4 text-xs font-mono tracking-widest uppercase shadow-[0_0_15px_rgba(0,240,255,0.1)]">
-              <span className="w-2 h-2 rounded-full bg-brand-cyan animate-pulse"></span>
-              EVIDENCE OF WORK // FEATURED PROJECTS
-            </div>
-            <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold font-space-grotesk text-white tracking-tight mb-4">
-              Engineered <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-white to-brand-purple">Systems & Products</span>
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div>
+            <span className="text-xs font-mono text-zinc-500 uppercase tracking-widest block mb-2">
+              Featured Work
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+              Engineered Systems & Products
             </h2>
-            <p className="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
-              Every project represents a concrete problem solved — spanning deep learning computer vision, hackathon AI engines, full-stack web platforms, and live deployed software.
-            </p>
-          </motion.div>
+          </div>
 
-          {/* Category Filter Tabs */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="flex flex-wrap items-center justify-center gap-2 mt-8 p-1.5 rounded-full bg-white/[0.03] border border-white/10 backdrop-blur-md"
-          >
+          {/* Filter Pills */}
+          <div className="flex flex-wrap gap-2">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-1.5 rounded-full text-xs font-mono tracking-wider transition-all duration-300 ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
                   activeCategory === cat
-                    ? "bg-white text-black font-bold shadow-[0_0_15px_rgba(255,255,255,0.3)]"
-                    : "text-gray-400 hover:text-white"
+                    ? "bg-white text-black font-semibold"
+                    : "bg-zinc-900 text-zinc-400 hover:text-white border border-white/[0.06]"
                 }`}
               >
                 {cat}
               </button>
             ))}
-          </motion.div>
+          </div>
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, i) => (
-              <motion.div
-                key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.4, delay: i * 0.04 }}
-                className="group relative rounded-3xl glass-card p-7 sm:p-8 flex flex-col justify-between overflow-hidden hover:border-white/25 transition-all duration-500 hover:-translate-y-1"
-              >
-                {/* Top Bar: Icon + Category + Badge */}
-                <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="w-11 h-11 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-white group-hover:scale-110 transition-transform shadow-inner">
-                      {project.icon}
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-brand-cyan/10 text-brand-cyan border border-brand-cyan/20">
-                        {project.metricBadge}
-                      </span>
-                    </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProjects.map((project) => (
+            <div
+              key={project.id}
+              className="apple-card p-7 flex flex-col justify-between hover:border-zinc-700 transition-colors"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-9 h-9 rounded-xl bg-zinc-900 border border-white/10 flex items-center justify-center">
+                    {project.icon}
                   </div>
-
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-gray-500 block mb-1">
-                    {project.category}
+                  <span className="text-[10px] font-mono text-zinc-400 px-2.5 py-0.5 rounded bg-zinc-900 border border-white/[0.06]">
+                    {project.metricBadge}
                   </span>
-
-                  <h3 className="text-xl sm:text-2xl font-bold font-space-grotesk text-white mb-2 group-hover:text-brand-cyan transition-colors">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-xs sm:text-sm font-mono text-gray-400 mb-4 line-clamp-2">
-                    {project.subtitle}
-                  </p>
-
-                  <p className="text-gray-400 text-xs sm:text-sm font-light leading-relaxed mb-6 line-clamp-3">
-                    {project.tagline}
-                  </p>
                 </div>
 
-                {/* Card Footer: Tech Stack + Actions */}
-                <div>
-                  <div className="flex flex-wrap gap-1.5 pb-5 border-b border-white/[0.06]">
-                    {project.techStack.slice(0, 4).map((tech, j) => (
-                      <span
-                        key={j}
-                        className="px-2 py-0.5 rounded-md bg-white/[0.03] text-gray-300 text-[10px] font-mono border border-white/[0.05]"
+                <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider block mb-1">
+                  {project.category}
+                </span>
+
+                <h3 className="text-lg font-bold text-white mb-2">
+                  {project.title}
+                </h3>
+
+                <p className="text-xs text-zinc-400 font-light leading-relaxed mb-6">
+                  {project.tagline}
+                </p>
+              </div>
+
+              <div>
+                <div className="flex flex-wrap gap-1.5 pb-4 mb-4 border-b border-white/[0.06]">
+                  {project.techStack.slice(0, 4).map((t, idx) => (
+                    <span key={idx} className="text-[10px] font-mono text-zinc-400 px-2 py-0.5 rounded bg-zinc-900">
+                      {t}
+                    </span>
+                  ))}
+                  {project.techStack.length > 4 && (
+                    <span className="text-[10px] font-mono text-zinc-600 px-1 py-0.5">
+                      +{project.techStack.length - 4}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <button
+                    onClick={() => setSelectedCaseStudy(project)}
+                    className="text-xs font-medium text-white hover:text-zinc-300 flex items-center gap-1 transition-colors"
+                  >
+                    <FiFileText size={13} />
+                    <span>Case Study</span>
+                    <FiArrowRight size={12} />
+                  </button>
+
+                  <div className="flex items-center gap-2">
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="p-1.5 rounded-lg text-zinc-400 hover:text-white transition-colors"
+                        aria-label="GitHub source"
                       >
-                        {tech}
-                      </span>
-                    ))}
-                    {project.techStack.length > 4 && (
-                      <span className="px-2 py-0.5 rounded-md bg-white/[0.03] text-gray-400 text-[10px] font-mono">
-                        +{project.techStack.length - 4}
-                      </span>
+                        <FiGithub size={15} />
+                      </a>
+                    )}
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="p-1.5 rounded-lg text-zinc-400 hover:text-white transition-colors"
+                        aria-label="Live product"
+                      >
+                        <FiExternalLink size={15} />
+                      </a>
                     )}
                   </div>
-
-                  <div className="pt-4 flex items-center justify-between">
-                    <button
-                      onClick={() => setSelectedCaseStudy(project)}
-                      className="text-xs font-mono font-bold text-brand-cyan hover:text-white flex items-center gap-1.5 transition-colors group/btn"
-                    >
-                      <FiFileText size={13} />
-                      <span>Case Study</span>
-                      <FiArrowRight size={12} className="group-hover/btn:translate-x-0.5 transition-transform" />
-                    </button>
-
-                    <div className="flex items-center gap-2">
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="p-2 rounded-xl bg-white/[0.03] border border-white/10 text-gray-400 hover:text-white transition-colors"
-                          aria-label="GitHub Repository"
-                        >
-                          <FiGithub size={15} />
-                        </a>
-                      )}
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="p-2 rounded-xl bg-brand-cyan/10 border border-brand-cyan/30 text-brand-cyan hover:text-white hover:bg-brand-cyan transition-all"
-                          aria-label="Live Demo"
-                        >
-                          <FiExternalLink size={15} />
-                        </a>
-                      )}
-                    </div>
-                  </div>
                 </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* Case Study Modal */}
+      {/* Modal */}
       <CaseStudyModal
         caseStudy={selectedCaseStudy}
         onClose={() => setSelectedCaseStudy(null)}

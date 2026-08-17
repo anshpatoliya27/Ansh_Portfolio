@@ -2,21 +2,22 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-cyan: #00f0ff;
-  --color-brand-purple: #8a2be2;
-  --color-brand-blue: #0047ff;
-  --color-brand-emerald: #00ff9d;
-  --color-brand-coral: #ff4b6e;
-  --color-brand-accent: #00f0ff;
-  --color-dark-bg: #030308;
-  --color-dark-card: #080811;
-  --font-space-grotesk: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --color-black-bg: #000000;
+  --color-dark-surface: #0a0a0a;
+  --color-dark-card: #111111;
+  --color-dark-elevated: #181818;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-medium: rgba(255, 255, 255, 0.16);
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #71717a;
+  --font-space-grotesk: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-inter: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --background: #030308;
+  --background: #000000;
   --foreground: #ffffff;
 }
 
@@ -26,82 +27,59 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #000000;
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  selection-background-color: rgba(0, 240, 255, 0.25);
+  selection-background-color: rgba(255, 255, 255, 0.2);
   selection-color: #ffffff;
 }
 
 .font-space-grotesk {
-  font-family: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .font-mono {
-  font-family: 'JetBrains Mono', monospace, ui-monospace, SFMono-Regular;
+  font-family: 'JetBrains Mono', monospace, ui-monospace;
 }
 
-/* Futuristic Sleek Scrollbar */
+/* Minimalist Apple-style Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #030308;
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1a1a2e;
+  background: #27272a;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00f0ff;
-  box-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
+  background: #3f3f46;
 }
 
-/* Glassmorphism Classes */
-.glass-panel {
-  background: rgba(10, 10, 20, 0.65);
+/* Clean Apple-Style Card Surfaces */
+.apple-card {
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.25rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.apple-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.apple-panel {
+  background: rgba(14, 14, 14, 0.75);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.glass-panel-glow {
-  background: rgba(12, 12, 24, 0.7);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(0, 240, 255, 0.15);
-  box-shadow: 0 0 30px rgba(0, 240, 255, 0.05);
-}
-
-.glass-card {
-  background: rgba(13, 13, 26, 0.5);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.glass-card:hover {
-  border-color: rgba(0, 240, 255, 0.3);
-  box-shadow: 0 10px 40px -10px rgba(0, 240, 255, 0.15);
-  transform: translateY(-2px);
-}
-
-.text-stroke {
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.2);
-  color: transparent;
-}
-
-.text-stroke-cyan {
-  -webkit-text-stroke: 1.5px rgba(0, 240, 255, 0.4);
-  color: transparent;
 }
