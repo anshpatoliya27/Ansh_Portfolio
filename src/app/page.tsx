@@ -1,20 +1,43 @@
-import Experience from "@/components/canvas/Experience";
-import Overlay from "@/components/Overlay";
+import CyberScene from "@/components/canvas/CyberScene";
 import CustomCursor from "@/components/CustomCursor";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import About from "@/components/About";
+import Projects from "@/components/Projects";
+import Terminal from "@/components/Terminal";
+import Skills from "@/components/Skills";
+import Events from "@/components/Events";
+import Certifications from "@/components/Certifications";
+import GitHubStats from "@/components/GitHubStats";
+import Resume from "@/components/Resume";
+import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
-    <main className="w-full relative bg-[#020202] selection:bg-white/20 selection:text-white min-h-screen">
+    <main className="w-full relative bg-[#030308] selection:bg-[#00f0ff]/20 selection:text-white min-h-screen">
+      {/* Hardware-Accelerated Smooth Cursor */}
       <CustomCursor />
-      
-      {/* 3D Canvas Background fixed behind everything */}
+
+      {/* High-Performance 3D WebGL Background Canvas */}
       <div className="fixed inset-0 z-0 pointer-events-none">
-        <Experience />
+        <CyberScene />
       </div>
 
-      {/* The Scrollable HTML Foreground */}
-      <div className="relative z-10 w-full h-full pointer-events-none">
-        <Overlay />
+      {/* Floating Header HUD */}
+      <Navbar />
+
+      {/* Main Interactive Foreground Content */}
+      <div className="relative z-10 w-full">
+        <Hero />
+        <About />
+        <Projects />
+        <Terminal />
+        <Skills />
+        <Events />
+        <Certifications />
+        <GitHubStats />
+        <Resume />
+        <Contact />
       </div>
     </main>
   );

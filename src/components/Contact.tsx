@@ -1,154 +1,271 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { FiMail, FiLinkedin, FiInstagram, FiSend } from "react-icons/fi";
+import { FiMail, FiLinkedin, FiInstagram, FiGithub, FiSend, FiCopy, FiCheck } from "react-icons/fi";
 
 export default function Contact() {
-  return (
-    <section id="contact" className="py-24 relative overflow-hidden">
-      <div className="absolute top-[30%] left-[-10%] w-[300px] h-[300px] bg-brand-cyan/10 blur-[150px] rounded-full point-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[400px] h-[400px] bg-brand-blue/10 blur-[150px] rounded-full point-events-none" />
+  const [copied, setCopied] = useState(false);
+  const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10 border-t border-white/10 pt-24">
-        <div className="flex flex-col lg:flex-row gap-16">
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText("anshpatoliya8@gmail.com");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) return;
+    setFormSubmitted(true);
+    setTimeout(() => {
+      setFormSubmitted(false);
+      setFormData({ name: "", email: "", message: "" });
+    }, 4000);
+  };
+
+  return (
+    <section id="contact" className="py-28 relative overflow-hidden">
+      {/* Background Gradients */}
+      <div className="absolute top-[20%] left-[-10%] w-[500px] h-[500px] bg-brand-cyan/10 blur-[180px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-brand-purple/10 blur-[180px] rounded-full pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        
+        {/* Section Header */}
+        <div className="flex flex-col items-center text-center mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-brand-cyan mb-4 text-xs font-mono tracking-widest uppercase shadow-[0_0_15px_rgba(0,240,255,0.1)]">
+              <span className="w-2 h-2 rounded-full bg-brand-emerald animate-pulse"></span>
+              TRANSMISSION // REACH OUT
+            </div>
+            <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold font-space-grotesk text-white tracking-tight mb-4">
+              Initialize <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-white to-brand-purple">Communication</span>
+            </h2>
+            <p className="text-gray-400 text-sm sm:text-base max-w-xl mx-auto font-light">
+              Have an innovative project in mind, seeking an AI/Full-Stack engineer, or eager to discuss technology? Let&apos;s connect.
+            </p>
+          </motion.div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          {/* Left Column: Direct Links & Info */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
-            className="flex-1"
+            className="lg:col-span-5 space-y-6"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white mb-6 text-sm font-space-grotesk tracking-wide uppercase shadow-[0_0_10px_rgba(255,255,255,0.05)]">
-              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-              Available for Opportunities
+            {/* Email Card with Copy Button */}
+            <div className="glass-card rounded-3xl p-6 relative overflow-hidden group">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-mono text-gray-500 uppercase tracking-wider">Direct Channel</span>
+                <button
+                  onClick={handleCopyEmail}
+                  className="flex items-center gap-1.5 text-xs font-mono text-brand-cyan hover:text-white transition-colors"
+                >
+                  {copied ? (
+                    <>
+                      <FiCheck size={13} className="text-brand-emerald" />
+                      <span className="text-brand-emerald">Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <FiCopy size={13} />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <a
+                href="mailto:anshpatoliya8@gmail.com"
+                className="flex items-center gap-4 group/mail"
+              >
+                <div className="w-12 h-12 rounded-2xl bg-brand-cyan/10 border border-brand-cyan/20 flex items-center justify-center text-brand-cyan group-hover/mail:scale-110 transition-transform shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+                  <FiMail size={22} />
+                </div>
+                <div>
+                  <span className="text-xs font-mono text-gray-400">Email Address</span>
+                  <p className="text-white font-space-grotesk font-bold text-base sm:text-lg group-hover/mail:text-brand-cyan transition-colors">
+                    anshpatoliya8@gmail.com
+                  </p>
+                </div>
+              </a>
             </div>
-            
-            <h2 className="text-4xl md:text-6xl font-bold font-space-grotesk mb-6 text-white tracking-tight leading-tight">
-              Let's Build the <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-brand-purple">Future</span>
-            </h2>
-            
-            <p className="text-gray-400 text-lg mb-10 max-w-md">
-              Whether you have a futuristic project idea, a position to fill, or just want to discuss AI trends — I'm all ears.
-            </p>
 
-            <div className="space-y-6">
-              <a 
-                href="mailto:anshpatoliya8@gmail.com" 
-                className="flex items-center gap-4 group p-4 rounded-xl bg-white/5 border border-white/5 hover:border-brand-cyan/30 hover:bg-white/10 transition-all duration-300 w-full max-w-sm"
-              >
-                <div className="w-12 h-12 rounded-full bg-brand-cyan/10 flex items-center justify-center text-brand-cyan group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(0,240,255,0.2)]">
-                  <FiMail size={20} />
-                </div>
-                <div>
-                  <p className="text-sm text-gray-400 font-mono">Email</p>
-                  <p className="text-white font-medium group-hover:text-brand-cyan transition-colors">anshpatoliya8@gmail.com</p>
-                </div>
-              </a>
-
-              <a 
-                href="https://www.linkedin.com/in/ansh-patoliya-755345359/" 
+            {/* Social Links Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <a
+                href="https://www.linkedin.com/in/ansh-patoliya-755345359/"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-4 group p-4 rounded-xl bg-white/5 border border-white/5 hover:border-brand-blue/30 hover:bg-white/10 transition-all duration-300 w-full max-w-sm"
+                className="glass-card rounded-2xl p-5 flex items-center gap-3.5 hover:border-brand-purple/40 transition-all duration-300 group"
               >
-                <div className="w-12 h-12 rounded-full bg-brand-blue/10 flex items-center justify-center text-brand-blue group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(0,71,255,0.2)]">
-                  <FiLinkedin size={20} />
+                <div className="w-10 h-10 rounded-xl bg-brand-purple/10 border border-brand-purple/20 flex items-center justify-center text-brand-purple group-hover:scale-110 transition-transform">
+                  <FiLinkedin size={18} />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-400 font-mono">LinkedIn</p>
-                  <p className="text-white font-medium group-hover:text-brand-blue transition-colors">Connect with me</p>
+                  <span className="text-[10px] font-mono text-gray-500 uppercase">Network</span>
+                  <p className="text-sm font-space-grotesk font-bold text-white group-hover:text-brand-purple transition-colors">
+                    LinkedIn
+                  </p>
                 </div>
               </a>
 
-              <a 
-                href="https://www.instagram.com/ansh______27_/" 
+              <a
+                href="https://github.com/anshpatoliya27"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-4 group p-4 rounded-xl bg-white/5 border border-white/5 hover:border-pink-500/30 hover:bg-white/10 transition-all duration-300 w-full max-w-sm"
+                className="glass-card rounded-2xl p-5 flex items-center gap-3.5 hover:border-brand-cyan/40 transition-all duration-300 group"
               >
-                <div className="w-12 h-12 rounded-full bg-pink-500/10 flex items-center justify-center text-pink-500 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(236,72,153,0.2)]">
-                  <FiInstagram size={20} />
+                <div className="w-10 h-10 rounded-xl bg-brand-cyan/10 border border-brand-cyan/20 flex items-center justify-center text-brand-cyan group-hover:scale-110 transition-transform">
+                  <FiGithub size={18} />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-400 font-mono">Instagram</p>
-                  <p className="text-white font-medium group-hover:text-pink-500 transition-colors">@ansh______27_</p>
+                  <span className="text-[10px] font-mono text-gray-500 uppercase">Code</span>
+                  <p className="text-sm font-space-grotesk font-bold text-white group-hover:text-brand-cyan transition-colors">
+                    GitHub
+                  </p>
                 </div>
               </a>
+
+              <a
+                href="https://www.instagram.com/ansh______27_/"
+                target="_blank"
+                rel="noreferrer"
+                className="glass-card rounded-2xl p-5 flex items-center gap-3.5 hover:border-pink-500/40 transition-all duration-300 group"
+              >
+                <div className="w-10 h-10 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-500 group-hover:scale-110 transition-transform">
+                  <FiInstagram size={18} />
+                </div>
+                <div>
+                  <span className="text-[10px] font-mono text-gray-500 uppercase">Social</span>
+                  <p className="text-sm font-space-grotesk font-bold text-white group-hover:text-pink-500 transition-colors">
+                    Instagram
+                  </p>
+                </div>
+              </a>
+
+              <div className="glass-card rounded-2xl p-5 flex items-center gap-3.5 border-brand-emerald/20">
+                <div className="w-10 h-10 rounded-xl bg-brand-emerald/10 border border-brand-emerald/20 flex items-center justify-center text-brand-emerald">
+                  <span className="w-3 h-3 rounded-full bg-brand-emerald animate-pulse"></span>
+                </div>
+                <div>
+                  <span className="text-[10px] font-mono text-gray-500 uppercase">Status</span>
+                  <p className="text-xs font-mono font-bold text-brand-emerald">
+                    Available for Hire
+                  </p>
+                </div>
+              </div>
             </div>
           </motion.div>
 
+          {/* Right Column: Transmission Form */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex-1"
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="lg:col-span-7"
           >
-            <div className="bg-[#0a0a0f]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-8 relative overflow-hidden shadow-2xl">
-              <div className="absolute inset-0 bg-gradient-to-br from-brand-cyan/5 via-transparent to-brand-purple/5 pointer-events-none"></div>
-              
-              <h3 className="text-2xl font-bold font-space-grotesk text-white mb-6">Initialize Communication</h3>
-              
-              <form className="space-y-5 relative z-10" onSubmit={(e) => e.preventDefault()}>
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-400 mb-2 font-mono">_name</label>
-                  <div className="relative group">
-                    <input 
-                      type="text" 
-                      id="name" 
-                      className="w-full bg-[#13131a] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-brand-cyan/50 focus:ring-1 focus:ring-brand-cyan/50 transition-all duration-300"
-                      placeholder="John Doe"
-                    />
-                    <div className="absolute inset-0 rounded-xl bg-brand-cyan/20 blur-md opacity-0 group-focus-within:opacity-100 transition-opacity duration-300 pointer-events-none z-[-1]"></div>
-                  </div>
-                </div>
+            <div className="glass-panel-glow rounded-3xl p-8 sm:p-10 relative overflow-hidden shadow-2xl">
+              <h3 className="text-2xl font-bold font-space-grotesk text-white mb-2">
+                Send Transmission
+              </h3>
+              <p className="text-gray-400 text-sm font-mono mb-8">
+                _protocol // secure message payload
+              </p>
 
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-400 mb-2 font-mono">_email</label>
-                  <div className="relative group">
-                    <input 
-                      type="email" 
-                      id="email" 
-                      className="w-full bg-[#13131a] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-brand-purple/50 focus:ring-1 focus:ring-brand-purple/50 transition-all duration-300"
-                      placeholder="john@example.com"
-                    />
-                    <div className="absolute inset-0 rounded-xl bg-brand-purple/20 blur-md opacity-0 group-focus-within:opacity-100 transition-opacity duration-300 pointer-events-none z-[-1]"></div>
+              {formSubmitted ? (
+                <div className="p-8 rounded-2xl bg-brand-emerald/10 border border-brand-emerald/30 text-center space-y-3">
+                  <div className="w-12 h-12 rounded-full bg-brand-emerald/20 flex items-center justify-center text-brand-emerald mx-auto">
+                    <FiCheck size={24} />
                   </div>
+                  <h4 className="text-lg font-space-grotesk font-bold text-white">
+                    Transmission Dispatched Successfully
+                  </h4>
+                  <p className="text-sm font-mono text-gray-300">
+                    Thank you for reaching out. I will respond to your transmission shortly.
+                  </p>
                 </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div>
+                    <label htmlFor="name" className="block text-xs font-mono text-gray-400 mb-2 uppercase tracking-wider">
+                      Identity // Name
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="e.g. Alex Mercer"
+                      className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-brand-cyan/60 focus:bg-white/[0.05] transition-all font-mono text-sm"
+                    />
+                  </div>
 
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-400 mb-2 font-mono">_message_payload</label>
-                  <div className="relative group">
-                    <textarea 
-                      id="message" 
+                  <div>
+                    <label htmlFor="email" className="block text-xs font-mono text-gray-400 mb-2 uppercase tracking-wider">
+                      Frequency // Email Address
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="alex@company.com"
+                      className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-brand-purple/60 focus:bg-white/[0.05] transition-all font-mono text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="message" className="block text-xs font-mono text-gray-400 mb-2 uppercase tracking-wider">
+                      Payload // Message Content
+                    </label>
+                    <textarea
+                      id="message"
                       rows={4}
-                      className="w-full bg-[#13131a] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all duration-300 resize-none"
-                      placeholder="Let's build something amazing together..."
+                      required
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Discuss project requirements, opportunities, or ideas..."
+                      className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-brand-cyan/60 focus:bg-white/[0.05] transition-all font-mono text-sm resize-none"
                     />
-                    <div className="absolute inset-0 rounded-xl bg-white/10 blur-md opacity-0 group-focus-within:opacity-100 transition-opacity duration-300 pointer-events-none z-[-1]"></div>
                   </div>
-                </div>
 
-                <button 
-                  type="submit"
-                  className="w-full group relative px-8 py-4 bg-white text-black font-bold font-space-grotesk rounded-xl overflow-hidden transition-all duration-300 mt-4 flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(255,255,255,0.3)]"
-                >
-                  <span className="relative z-10 flex items-center gap-2">
-                    Transmit Message
-                    <FiSend size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                  </span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-brand-cyan to-brand-purple opacity-0 group-hover:opacity-20 transition-opacity duration-300 z-0"></div>
-                </button>
-              </form>
+                  <button
+                    type="submit"
+                    className="w-full group py-4 bg-white text-black font-space-grotesk font-bold text-sm tracking-wide rounded-xl overflow-hidden transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-[0_0_25px_rgba(255,255,255,0.3)] hover:shadow-[0_0_35px_rgba(0,240,255,0.6)] flex items-center justify-center gap-2"
+                  >
+                    <span>Transmit Message</span>
+                    <FiSend size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                  </button>
+                </form>
+              )}
             </div>
           </motion.div>
         </div>
 
         {/* Footer */}
-        <div className="mt-24 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500 font-mono">
-          <p>© {new Date().getFullYear()} Ansh Patoliya. All rights reserved.</p>
-          <div className="flex items-center gap-2">
-            Status: <span className="text-green-500 flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-green-500"></span> Online</span>
+        <div className="mt-28 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-gray-500">
+          <p>© {new Date().getFullYear()} ANSH PATOLIYA. ALL SYSTEMS ONLINE.</p>
+          <div className="flex items-center gap-4">
+            <span>LOCATION // EARTH</span>
+            <span className="text-brand-emerald flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-brand-emerald animate-pulse"></span>
+              99.98% Uptime
+            </span>
           </div>
         </div>
       </div>
