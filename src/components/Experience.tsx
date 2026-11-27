@@ -1,4 +1,4 @@
-import { FiCalendar, FiMapPin, FiCheckCircle } from "react-icons/fi";
+import { FiCalendar, FiMapPin, FiCheck } from "react-icons/fi";
 import Section from "@/components/ui/Section";
 import Card from "@/components/ui/Card";
 import TechBadge from "@/components/ui/TechBadge";
@@ -22,62 +22,55 @@ export default function Experience() {
   return (
     <Section
       id="experience"
-      variant="glow-cyan"
       eyebrow="Work History"
       title="Engineering Experience"
-      description="Applying machine learning, backend frameworks, and full-stack architecture to production codebases."
+      description="Applying backend engineering, automation workflows, and full-stack architecture to production software."
     >
-      <div className="max-w-4xl mx-auto">
-        <Card className="p-6 sm:p-8 md:p-10 border border-white/[0.1] bg-[#0E0D1A]" accent="cyan">
-          {/* Header Row: Role, Company, Location & Dates */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
+      <div className="max-w-4xl">
+        <Card className="p-6 sm:p-8" hoverGlow={false}>
+          {/* Header Row */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-800/80">
             <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#22D3EE] animate-pulse" />
-                <span className="text-xs font-mono text-[#22D3EE] uppercase tracking-wider">
-                  Software Developer Intern
-                </span>
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-bold text-white font-space-grotesk tracking-tight">
+              <span className="text-xs font-mono text-zinc-400 uppercase tracking-wider block">
+                Software Developer Intern
+              </span>
+              <h3 className="text-2xl font-bold text-zinc-50 font-space-grotesk tracking-tight">
                 KitaraCloud TechLabs
               </h3>
-              <div className="flex items-center gap-2 text-xs font-mono text-[#8E8EA8] pt-0.5">
-                <FiMapPin size={12} className="text-[#8E8EA8]" />
+              <div className="flex items-center gap-1.5 text-xs font-mono text-zinc-400 pt-0.5">
+                <FiMapPin size={12} />
                 <span>Ahmedabad, Gujarat (Remote)</span>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 text-xs font-mono text-[#C4B5FD] bg-[#7C5CFF]/15 px-3.5 py-1.5 rounded-full border border-[#7C5CFF]/30 self-start sm:self-center shrink-0">
-              <FiCalendar size={13} className="text-[#7C5CFF]" />
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-zinc-300 bg-zinc-900 px-3 py-1.5 rounded-md border border-zinc-800 self-start sm:self-center shrink-0">
+              <FiCalendar size={13} className="text-zinc-400" />
               <span>Summer 2026 (June – August)</span>
             </div>
           </div>
 
-          {/* Body: 3 Specific Action Bullets */}
-          <div className="pt-6 space-y-6">
-            <div className="space-y-3.5">
+          {/* 3 Action Bullets */}
+          <div className="pt-6 space-y-5">
+            <ul className="space-y-3">
               {bullets.map((b, idx) => (
-                <div
+                <li
                   key={idx}
-                  className="flex items-start gap-3.5 p-4 rounded-xl bg-[#141324] border border-white/[0.04] hover:border-white/[0.08] transition-colors"
+                  className="flex items-start gap-3 text-sm text-zinc-300 leading-relaxed"
                 >
-                  <FiCheckCircle
-                    className="text-[#22D3EE] shrink-0 mt-0.5"
-                    size={16}
-                  />
-                  <p className="text-xs sm:text-sm text-[#D4D4E5] font-light leading-relaxed">
-                    <strong className="font-semibold text-white font-mono">
+                  <FiCheck className="text-zinc-400 shrink-0 mt-1" size={14} />
+                  <span>
+                    <strong className="font-semibold text-zinc-100">
                       {b.action}
                     </strong>
                     {b.text}
-                  </p>
-                </div>
+                  </span>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            {/* Technologies Used */}
-            <div className="pt-2 flex flex-wrap items-center gap-2">
-              <span className="text-xs font-mono text-[#8E8EA8] mr-1">Tools & Stack:</span>
+            {/* Stack */}
+            <div className="pt-3 border-t border-zinc-800/60 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-mono text-zinc-400 mr-1">Stack:</span>
               {[
                 "Python",
                 "Django",
@@ -87,9 +80,7 @@ export default function Experience() {
                 "Voice Processing",
                 "WhatsApp API",
               ].map((tech) => (
-                <TechBadge key={tech} variant="cyan">
-                  {tech}
-                </TechBadge>
+                <TechBadge key={tech}>{tech}</TechBadge>
               ))}
             </div>
           </div>
