@@ -36,10 +36,10 @@ export default function Section({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        className={`max-w-6xl mx-auto px-6 ${containerClassName}`}
+        className={`max-w-7xl xl:max-w-[1380px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 ${containerClassName}`}
       >
         {(eyebrow || title || description) && (
-          <div className="max-w-2xl mb-12 sm:mb-14">
+          <div className="max-w-3xl mb-12 sm:mb-14">
             {eyebrow && (
               <p className="text-xs font-mono uppercase tracking-widest text-zinc-400 mb-2.5">
                 {eyebrow}

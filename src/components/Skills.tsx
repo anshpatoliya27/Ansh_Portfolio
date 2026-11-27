@@ -38,7 +38,7 @@ export default function Skills() {
       title="Technical Competencies"
       description="Production frameworks, runtime environments, and machine learning toolkits used across shipped systems."
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 xl:gap-6">
         {skillGroups.map((group) => (
           <Card key={group.category} className="p-6" hoverGlow={false}>
             <h3 className="text-sm font-semibold text-zinc-100 font-space-grotesk tracking-wide mb-4 pb-2.5 border-b border-zinc-800/80">

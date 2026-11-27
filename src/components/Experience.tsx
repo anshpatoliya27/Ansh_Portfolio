@@ -26,8 +26,8 @@ export default function Experience() {
       title="Engineering Experience"
       description="Applying backend engineering, automation workflows, and full-stack architecture to production software."
     >
-      <div className="max-w-4xl">
-        <Card className="p-6 sm:p-8" hoverGlow={false}>
+      <div className="w-full">
+        <Card className="p-6 sm:p-8 md:p-10" hoverGlow={false}>
           {/* Header Row */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-800/80">
             <div className="space-y-1">

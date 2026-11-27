@@ -110,7 +110,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
     <div className="min-h-screen bg-[#09090B] text-zinc-100 selection:bg-zinc-700 selection:text-white pb-24">
       {/* Top Sticky Navigation Bar */}
       <nav className="sticky top-0 z-40 w-full backdrop-blur-md bg-[#09090B]/90 border-b border-zinc-800/80">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-7xl xl:max-w-[1380px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 h-16 flex items-center justify-between">
           <Link
             href="/#projects"
             className="inline-flex items-center gap-2 text-sm font-mono text-zinc-400 hover:text-zinc-100 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 rounded px-1 py-0.5"
@@ -132,10 +132,10 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
       </nav>
 
       {/* Main Content Container */}
-      <main id="main-content" tabIndex={-1} className="max-w-6xl mx-auto px-6 pt-12 sm:pt-16 space-y-16 sm:space-y-20 focus:outline-none">
+      <main id="main-content" tabIndex={-1} className="max-w-7xl xl:max-w-[1380px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 pt-12 sm:pt-16 space-y-16 sm:space-y-20 focus:outline-none">
         {/* A. HERO SECTION */}
         <header className="space-y-8">
-          <div className="space-y-3 max-w-4xl">
+          <div className="space-y-3 max-w-5xl">
             <span className="text-xs font-mono text-zinc-400 tracking-wider uppercase block">
               {`${project.year} · ${project.role}`}
             </span>

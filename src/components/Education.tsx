@@ -12,7 +12,7 @@ export default function Education() {
       title="Education & Hackathons"
       description="Foundational computer science degree paired with competitive hackathon leadership."
     >
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 xl:gap-8">
         {/* Education Card */}
         <Card className="p-7 flex flex-col justify-between" hoverGlow={false}>
           <div>

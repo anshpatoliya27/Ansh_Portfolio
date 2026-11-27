@@ -57,7 +57,7 @@ export default function Ventures() {
             transition: { staggerChildren: 0.1 },
           },
         }}
-        className="grid grid-cols-1 md:grid-cols-3 gap-6"
+        className="grid grid-cols-1 md:grid-cols-3 gap-6 xl:gap-8"
       >
         {ventures.map((v) => (
           <motion.div
