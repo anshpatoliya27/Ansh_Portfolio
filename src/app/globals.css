@@ -1,29 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg-base: #0A0A0F;
-  --color-bg-surface: #12111E;
-  --color-bg-card: #161526;
-  --color-bg-elevated: #1F1D33;
-  --color-bg-overlay: rgba(10, 10, 15, 0.85);
+  --color-bg-base: #09090B;
+  --color-bg-surface: #0D0D10;
+  --color-bg-card: #111114;
+  --color-bg-elevated: #18181B;
 
-  --color-primary: #7C5CFF;
-  --color-primary-hover: #9074FF;
-  --color-primary-muted: rgba(124, 92, 255, 0.12);
-  --color-primary-glow: rgba(124, 92, 255, 0.25);
+  --color-primary: #FAFAFA;
+  --color-accent: #818CF8;
 
-  --color-secondary: #22D3EE;
-  --color-secondary-hover: #38BDF8;
-  --color-secondary-muted: rgba(34, 211, 238, 0.12);
-  --color-secondary-glow: rgba(34, 211, 238, 0.25);
-
-  --color-text-primary: #F4F4F8;
-  --color-text-secondary: #B0B0C4;
-  --color-text-muted: #8E8EA8;
+  --color-text-primary: #FAFAFA;
+  --color-text-secondary: #A1A1AA;
+  --color-text-muted: #8E8E9E;
 
   --color-border-subtle: rgba(255, 255, 255, 0.08);
-  --color-border-medium: rgba(255, 255, 255, 0.16);
-  --color-border-glow: rgba(124, 92, 255, 0.35);
+  --color-border-medium: rgba(255, 255, 255, 0.14);
 
   --font-space-grotesk: var(--font-space-grotesk), 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-inter: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
@@ -31,8 +22,8 @@
 }
 
 :root {
-  --background: #0A0A0F;
-  --foreground: #F4F4F8;
+  --background: #09090B;
+  --foreground: #FAFAFA;
 }
 
 html {
@@ -42,8 +33,8 @@ html {
 }
 
 body {
-  background: #0A0A0F;
-  color: #F4F4F8;
+  background: #09090B;
+  color: #FAFAFA;
   font-family: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 1rem;
   line-height: 1.6;
@@ -55,7 +46,7 @@ body {
 }
 
 ::selection {
-  background-color: rgba(124, 92, 255, 0.35);
+  background-color: rgba(129, 140, 248, 0.25);
   color: #ffffff;
 }
 
@@ -67,98 +58,20 @@ body {
   font-family: var(--font-mono), 'JetBrains Mono', monospace, ui-monospace;
 }
 
-/* Minimalist Dark Scrollbar with subtle indigo hover */
+/* Minimalist Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0A0A0F;
+  background: #09090B;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #232233;
+  background: #27272A;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #7C5CFF;
-}
-
-/* Background Ambient Glows & Patterns */
-.bg-glow-indigo {
-  background-image: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(124, 92, 255, 0.12) 0%, transparent 70%);
-}
-
-.bg-glow-cyan {
-  background-image: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(34, 211, 238, 0.08) 0%, transparent 65%);
-}
-
-.bg-grid-subtle {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 36px 36px;
-}
-
-/* Floating card keyframe animations */
-@keyframes float-slow {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes float-reverse {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(8px);
-  }
-}
-
-.animate-float-slow {
-  animation: float-slow 4.5s ease-in-out infinite;
-}
-
-.animate-float-reverse {
-  animation: float-reverse 5.5s ease-in-out infinite;
-}
-
-/* Design System Surface Card */
-.glass-card {
-  background: rgba(19, 18, 30, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 1.25rem;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-}
-
-.glass-card:hover {
-  border-color: rgba(124, 92, 255, 0.45);
-  box-shadow: 0 10px 30px -10px rgba(124, 92, 255, 0.15);
-}
-
-.apple-card {
-  background: rgba(19, 18, 30, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 1.25rem;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.apple-card:hover {
-  border-color: rgba(124, 92, 255, 0.4);
-  box-shadow: 0 8px 25px -8px rgba(124, 92, 255, 0.15);
-}
-
-.apple-panel {
-  background: rgba(18, 17, 28, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #3F3F46;
 }
