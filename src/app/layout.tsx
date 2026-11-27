@@ -138,11 +138,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="font-sans bg-[#0A0A0F] text-[#F4F4F8] antialiased">
+      <body className="font-sans bg-[#09090B] text-[#FAFAFA] antialiased">
         {/* Accessible Skip to Content Link */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#7C5CFF] focus:text-white focus:rounded-xl focus:font-mono focus:text-sm focus:shadow-2xl focus:outline-none focus:ring-2 focus:ring-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-zinc-100 focus:text-zinc-950 focus:rounded-lg focus:font-mono focus:text-sm focus:outline-none focus:ring-2 focus:ring-zinc-400"
         >
           Skip to main content
         </a>

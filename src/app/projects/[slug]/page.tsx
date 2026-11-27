@@ -30,7 +30,7 @@ import VideoDemo from "@/components/ui/VideoDemo";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 
 const BLUR_DATA_URL =
-  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzE0MTMyNCIvPjwvc3ZnPg==";
+  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzExMTExNCIvPjwvc3ZnPg==";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -75,38 +75,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 function StatusBadge({ status }: { status: ProjectStatus }) {
-  const getBadgeStyle = () => {
+  const getDotColor = () => {
     switch (status) {
       case "Shipped":
-        return {
-          container: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
-          dot: "bg-emerald-400",
-        };
+        return "bg-emerald-400";
       case "Live":
-        return {
-          container: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30",
-          dot: "bg-cyan-400",
-        };
+        return "bg-emerald-400";
       case "Prototype":
-        return {
-          container: "bg-[#7C5CFF]/15 text-[#C4B5FD] border-[#7C5CFF]/30",
-          dot: "bg-[#7C5CFF]",
-        };
+        return "bg-zinc-400";
       case "Concept":
-        return {
-          container: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-          dot: "bg-amber-400",
-        };
+        return "bg-amber-400";
     }
   };
 
-  const style = getBadgeStyle();
-
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium border ${style.container}`}
-    >
-      <span className={`w-1.5 h-1.5 rounded-full ${style.dot} animate-pulse`} />
+    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono text-zinc-200 bg-[#09090B] border border-zinc-800">
+      <span className={`w-1.5 h-1.5 rounded-full ${getDotColor()}`} />
       {status}
     </span>
   );
@@ -123,23 +107,23 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
   const nextProject = getNextProject(project.slug);
 
   return (
-    <div className="min-h-screen bg-[#0A0A0F] text-[#F4F4F8] selection:bg-[#7C5CFF]/30 selection:text-white pb-24">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 selection:bg-zinc-700 selection:text-white pb-24">
       {/* Top Sticky Navigation Bar */}
-      <nav className="sticky top-0 z-40 w-full backdrop-blur-xl bg-[#0A0A0F]/85 border-b border-white/[0.08]">
+      <nav className="sticky top-0 z-40 w-full backdrop-blur-md bg-[#09090B]/90 border-b border-zinc-800/80">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link
             href="/#projects"
-            className="inline-flex items-center gap-2 text-sm font-mono text-[#A6A6BC] hover:text-white transition-colors group"
+            className="inline-flex items-center gap-2 text-sm font-mono text-zinc-400 hover:text-zinc-100 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 rounded px-1 py-0.5"
           >
             <FiArrowLeft
               size={16}
-              className="group-hover:-translate-x-1 transition-transform"
+              className="group-hover:-translate-x-0.5 transition-transform"
             />
             <span>Back to Projects</span>
           </Link>
 
           <div className="flex items-center gap-3">
-            <span className="hidden sm:inline-block text-xs font-mono text-[#8E8EA8]">
+            <span className="hidden sm:inline-block text-xs font-mono text-zinc-400">
               {project.category.join(" · ")}
             </span>
             <StatusBadge status={project.status} />
@@ -151,40 +135,33 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
       <main id="main-content" tabIndex={-1} className="max-w-6xl mx-auto px-6 pt-12 sm:pt-16 space-y-16 sm:space-y-20 focus:outline-none">
         {/* A. HERO SECTION */}
         <header className="space-y-8">
-          <div className="space-y-4 max-w-4xl">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="text-xs font-mono text-[#7C5CFF] tracking-wider uppercase">
-                {`${project.year} // ${project.role}`}
-              </span>
-            </div>
+          <div className="space-y-3 max-w-4xl">
+            <span className="text-xs font-mono text-zinc-400 tracking-wider uppercase block">
+              {`${project.year} · ${project.role}`}
+            </span>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold font-space-grotesk tracking-tight text-white">
+            <h1 className="text-3xl sm:text-5xl font-bold font-space-grotesk tracking-tight text-zinc-50">
               {project.title}
             </h1>
 
-            <p className="text-base sm:text-xl text-[#C8C8DC] font-light leading-relaxed">
+            <p className="text-base sm:text-xl text-zinc-400 leading-relaxed">
               {project.oneLiner}
             </p>
           </div>
 
-          {/* Metrics & Tech Badges */}
-          <div className="flex flex-wrap items-center justify-between gap-6 p-6 rounded-2xl bg-[#121120] border border-white/[0.08]">
-            {/* Metric Pills */}
+          {/* Metrics & Links Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-6 p-5 sm:p-6 rounded-xl bg-[#111114] border border-zinc-800">
             <div className="flex flex-wrap gap-2.5">
-              {project.metrics.map((m, idx) => (
-                <MetricPill
-                  key={m.label}
-                  variant={idx === 0 ? "primary" : idx === 1 ? "cyan" : "neutral"}
-                >
-                  <span className="font-semibold text-white">
+              {project.metrics.map((m) => (
+                <MetricPill key={m.label}>
+                  <span className="font-semibold text-zinc-100">
                     <AnimatedCounter value={m.value} />
                   </span>
-                  <span className="text-[#8E8EA8]"> {m.label}</span>
+                  <span className="text-zinc-400"> {m.label}</span>
                 </MetricPill>
               ))}
             </div>
 
-            {/* Links & Source Code Actions */}
             <div className="flex flex-wrap items-center gap-3">
               {project.links.github && (
                 <Button
@@ -216,21 +193,19 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
 
           {/* Tech Stack Chips */}
           <div className="flex flex-wrap gap-2 items-center">
-            <span className="text-xs font-mono text-[#8E8EA8] mr-2">Technologies:</span>
+            <span className="text-xs font-mono text-zinc-400 mr-1">Stack:</span>
             {project.techStack.map((tech) => (
-              <TechBadge key={tech} variant="primary">
-                {tech}
-              </TechBadge>
+              <TechBadge key={tech}>{tech}</TechBadge>
             ))}
           </div>
 
-          {/* Large 16:10 Cover Image */}
-          <div className="w-full pt-4">
+          {/* Cover Image */}
+          <div className="w-full pt-2">
             <ImageFrame
               title={`${project.title.toLowerCase()} // system overview`}
               url={project.links.live || undefined}
               aspect="16:10"
-              className="w-full shadow-[0_20px_50px_rgba(0,0,0,0.6)]"
+              className="w-full"
             >
               <Image
                 src={project.cover}
@@ -247,37 +222,29 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
         </header>
 
         {/* B & C. THE PROBLEM & THE SOLUTION */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <Card
-            hoverGlow={true}
-            accent="indigo"
-            className="p-8 sm:p-10 space-y-4 border border-white/[0.08] bg-[#0E0D1A]"
-          >
-            <div className="flex items-center gap-2.5 text-xs font-mono text-[#7C5CFF] uppercase tracking-wider">
-              <FiAlertCircle size={16} />
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Card hoverGlow={false} className="p-7 sm:p-8 space-y-3">
+            <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-wider">
+              <FiAlertCircle size={15} />
               <span>The Problem</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold font-space-grotesk text-white">
+            <h2 className="text-xl font-bold font-space-grotesk text-zinc-50">
               Engineering Challenge
             </h2>
-            <p className="text-sm sm:text-base text-[#D4D4E5] font-light leading-relaxed">
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
               {project.problem}
             </p>
           </Card>
 
-          <Card
-            hoverGlow={true}
-            accent="cyan"
-            className="p-8 sm:p-10 space-y-4 border border-white/[0.08] bg-[#0E0D1A]"
-          >
-            <div className="flex items-center gap-2.5 text-xs font-mono text-[#22D3EE] uppercase tracking-wider">
-              <FiCheckCircle size={16} />
+          <Card hoverGlow={false} className="p-7 sm:p-8 space-y-3">
+            <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-wider">
+              <FiCheckCircle size={15} />
               <span>The Solution</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold font-space-grotesk text-white">
+            <h2 className="text-xl font-bold font-space-grotesk text-zinc-50">
               System Architecture & Implementation
             </h2>
-            <p className="text-sm sm:text-base text-[#D4D4E5] font-light leading-relaxed">
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
               {project.solution}
             </p>
           </Card>
@@ -285,12 +252,12 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
 
         {/* D. VISUAL ARCHITECTURE WORKFLOW DIAGRAM */}
         <section className="space-y-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7C5CFF]/10 border border-[#7C5CFF]/20 text-[#A78BFA] text-xs font-mono uppercase tracking-widest">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-widest">
               <FiLayers size={14} />
               <span>System Data Flow</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold font-space-grotesk text-white">
+            <h2 className="text-2xl sm:text-3xl font-bold font-space-grotesk text-zinc-50">
               Technical Architecture & Pipeline
             </h2>
           </div>
@@ -299,43 +266,45 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
         </section>
 
         {/* INTERACTIVE VIDEO DEMONSTRATION */}
-        <section className="space-y-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7C5CFF]/10 border border-[#7C5CFF]/20 text-[#A78BFA] text-xs font-mono uppercase tracking-widest">
-              <FiPlay size={14} />
-              <span>Interactive Demo</span>
+        {project.demoVideo && (
+          <section className="space-y-6">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-widest">
+                <FiPlay size={14} />
+                <span>Interactive Demo</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold font-space-grotesk text-zinc-50">
+                System Walkthrough & Visual Proof
+              </h2>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold font-space-grotesk text-white">
-              System Walkthrough & Visual Proof
-            </h2>
-          </div>
 
-          <VideoDemo
-            videoSrc={project.demoVideo}
-            posterSrc={project.cover}
-            title={`${project.title} Interface Walkthrough`}
-            aspect="16:10"
-          />
-        </section>
+            <VideoDemo
+              videoSrc={project.demoVideo}
+              posterSrc={project.cover}
+              title={`${project.title} Interface Walkthrough`}
+              aspect="16:10"
+            />
+          </section>
+        )}
 
-        {/* E. GALLERY (RENDER ONLY IF IMAGES EXIST) */}
+        {/* E. GALLERY */}
         {project.gallery && project.gallery.length > 0 && (
           <section className="space-y-6">
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22D3EE]/10 border border-[#22D3EE]/20 text-[#22D3EE] text-xs font-mono uppercase tracking-widest">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-widest">
                 <FiCpu size={14} />
                 <span>Interface & Artifacts</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold font-space-grotesk text-white">
+              <h2 className="text-2xl sm:text-3xl font-bold font-space-grotesk text-zinc-50">
                 Application Gallery & Verification
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {project.gallery.map((imgUrl, gIdx) => (
                 <div
                   key={gIdx}
-                  className="relative w-full aspect-video rounded-2xl overflow-hidden border border-white/[0.1] bg-[#121120] group shadow-xl"
+                  className="relative w-full aspect-video rounded-xl overflow-hidden border border-zinc-800 bg-[#111114] group"
                 >
                   <Image
                     src={imgUrl}
@@ -353,48 +322,38 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
           </section>
         )}
 
-        {/* F. CHALLENGES AND RESULTS (2-COLUMN CARDS) */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Challenges */}
-          <Card
-            hoverGlow={true}
-            accent="none"
-            className="p-8 space-y-6 border border-white/[0.08] bg-[#0E0D1A]"
-          >
-            <div className="flex items-center gap-2 text-xs font-mono text-amber-400 uppercase tracking-wider">
+        {/* F. CHALLENGES AND RESULTS */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Card hoverGlow={false} className="p-7 space-y-5">
+            <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-wider">
               <FiAlertCircle size={15} />
               <span>Technical Hurdles</span>
             </div>
-            <h3 className="text-xl font-bold font-space-grotesk text-white">
+            <h3 className="text-xl font-bold font-space-grotesk text-zinc-50">
               Challenges Overcome
             </h3>
-            <ul className="space-y-4">
+            <ul className="space-y-3.5">
               {project.challenges.map((c, cIdx) => (
-                <li key={cIdx} className="flex items-start gap-3 text-sm text-[#C8C8DC] font-light leading-relaxed">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2 shrink-0" />
+                <li key={cIdx} className="flex items-start gap-3 text-sm text-zinc-300 leading-relaxed">
+                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-500 mt-2 shrink-0" />
                   <span>{c}</span>
                 </li>
               ))}
             </ul>
           </Card>
 
-          {/* Results */}
-          <Card
-            hoverGlow={true}
-            accent="none"
-            className="p-8 space-y-6 border border-white/[0.08] bg-[#0E0D1A]"
-          >
-            <div className="flex items-center gap-2 text-xs font-mono text-emerald-400 uppercase tracking-wider">
+          <Card hoverGlow={false} className="p-7 space-y-5">
+            <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-wider">
               <FiTrendingUp size={15} />
               <span>Verified Results</span>
             </div>
-            <h3 className="text-xl font-bold font-space-grotesk text-white">
+            <h3 className="text-xl font-bold font-space-grotesk text-zinc-50">
               Measured Outcomes
             </h3>
-            <ul className="space-y-4">
+            <ul className="space-y-3.5">
               {project.results.map((r, rIdx) => (
-                <li key={rIdx} className="flex items-start gap-3 text-sm text-[#C8C8DC] font-light leading-relaxed">
-                  <FiCheckCircle size={16} className="text-emerald-400 mt-0.5 shrink-0" />
+                <li key={rIdx} className="flex items-start gap-3 text-sm text-zinc-300 leading-relaxed">
+                  <FiCheckCircle size={15} className="text-emerald-400 mt-0.5 shrink-0" />
                   <span>{r}</span>
                 </li>
               ))}
@@ -402,28 +361,28 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
           </Card>
         </section>
 
-        {/* G. LEARNINGS (HIGHLIGHTED CALLOUT) */}
+        {/* G. LEARNINGS */}
         <section>
-          <div className="p-8 sm:p-10 rounded-2xl bg-gradient-to-r from-[#7C5CFF]/15 via-[#161426] to-[#22D3EE]/10 border border-[#7C5CFF]/30 shadow-[0_10px_40px_-15px_rgba(124,92,255,0.3)]">
-            <span className="text-xs font-mono text-[#A78BFA] uppercase tracking-widest block mb-2">
+          <div className="p-7 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
+            <span className="text-xs font-mono text-zinc-400 uppercase tracking-widest block mb-2">
               Key Engineering Takeaway
             </span>
-            <p className="text-base sm:text-lg text-white font-medium italic leading-relaxed">
+            <p className="text-base sm:text-lg text-zinc-100 font-medium leading-relaxed">
               &ldquo;{project.learnings}&rdquo;
             </p>
           </div>
         </section>
 
         {/* H. CYCLICAL NEXT PROJECT NAVIGATION */}
-        <footer className="pt-12 border-t border-white/[0.08]">
+        <footer className="pt-12 border-t border-zinc-800">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-[#8E8EA8] uppercase tracking-wider">
+              <span className="text-xs font-mono text-zinc-400 uppercase tracking-wider">
                 Up Next in Portfolio
               </span>
               <Link
                 href={`/projects/${nextProject.slug}`}
-                className="inline-flex items-center gap-1.5 text-xs font-mono text-[#7C5CFF] hover:text-[#9E86FF] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300 hover:text-white transition-colors"
               >
                 <span>View Case Study</span>
                 <FiArrowRight size={14} />
@@ -431,34 +390,30 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
             </div>
 
             <Link href={`/projects/${nextProject.slug}`} className="block group">
-              <Card
-                hoverGlow={true}
-                accent="indigo"
-                className="p-6 sm:p-8 border border-white/[0.1] bg-[#0E0D1A] group-hover:border-[#7C5CFF]/50 transition-all"
-              >
+              <Card className="p-6 sm:p-8">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
                       <StatusBadge status={nextProject.status} />
-                      <span className="text-xs font-mono text-[#8E8EA8]">
+                      <span className="text-xs font-mono text-zinc-400">
                         {nextProject.category[0]}
                       </span>
                     </div>
-                    <h3 className="text-2xl sm:text-3xl font-bold font-space-grotesk text-white group-hover:text-[#C4B5FD] transition-colors">
+                    <h3 className="text-2xl sm:text-3xl font-bold font-space-grotesk text-zinc-100 group-hover:text-white transition-colors">
                       {nextProject.title}
                     </h3>
-                    <p className="text-sm text-[#A6A6BC] font-light max-w-xl">
+                    <p className="text-sm text-zinc-400 max-w-xl">
                       {nextProject.oneLiner}
                     </p>
                   </div>
 
-                  <div className="relative w-full sm:w-48 aspect-video rounded-xl overflow-hidden border border-white/[0.08] shrink-0 bg-[#141324]">
+                  <div className="relative w-full sm:w-48 aspect-video rounded-lg overflow-hidden border border-zinc-800 shrink-0 bg-[#09090B]">
                     <Image
                       src={nextProject.cover}
                       alt={nextProject.title}
                       fill
                       sizes="192px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      className="object-cover object-top group-hover:scale-105 transition-transform duration-300"
                       loading="lazy"
                       placeholder="blur"
                       blurDataURL={BLUR_DATA_URL}

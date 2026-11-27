@@ -20,7 +20,7 @@ export default function Home() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="w-full relative bg-[#0A0A0F] text-[#F4F4F8] min-h-screen selection:bg-[#7C5CFF]/30 selection:text-white focus:outline-none"
+        className="w-full relative bg-[#09090B] text-[#FAFAFA] min-h-screen selection:bg-zinc-700 selection:text-white focus:outline-none"
       >
         {/* 1. Hero (Above the fold, statically loaded for instant LCP) */}
         <Hero />
