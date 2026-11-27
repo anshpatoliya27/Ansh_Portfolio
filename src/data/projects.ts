@@ -342,50 +342,53 @@ export const projects: Project[] = [
       "Dynamic pricing systems require hard business rule bounds around ML models to protect merchant gross margins.",
   },
 
-  // 7. MORE PROJECTS: Creatixo
+  // 7. MORE PROJECTS: RiseLoop
   {
-    slug: "creatixo",
-    title: "Creatixo",
-    oneLiner: "Full-stack creator marketplace connecting brands with verified digital creators and campaigns.",
+    slug: "riseloop",
+    title: "RiseLoop",
+    oneLiner: "Habit tracker featuring single-tap daily check-ins, 7-day performance trends, and social accountability.",
     category: ["Full-Stack", "SaaS", "Web Development"],
-    status: "Prototype",
+    status: "Live",
     featured: false,
     year: "2025",
-    role: "Full-Stack Engineer",
-    techStack: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
+    role: "Full-Stack Product Engineer",
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL"],
     metrics: [
-      { label: "Architecture", value: "Full-Stack" },
-      { label: "Target", value: "Creator Economy" },
-      { label: "Workflows", value: "Automated" },
+      { label: "Live Domain", value: "riseloop.site" },
+      { label: "Analytics", value: "7-Day Trend" },
+      { label: "Core Flows", value: "Habits & Social" },
     ],
-    cover: "/projects/creatixo/cover.webp",
+    cover: "/projects/riseloop/cover.webp",
     gallery: [
-      "/projects/creatixo/gallery-1.webp",
+      "/projects/riseloop/gallery-1.webp",
+      "/projects/riseloop/gallery-2.webp",
+      "/projects/riseloop/gallery-3.webp",
     ],
     demoVideo: null,
     links: {
-      github: "https://github.com/anshpatoliya27/Creatixo",
-      live: null,
+      github: null,
+      live: "https://riseloop.site",
     },
     problem:
-      "Brands and independent content creators struggle with manual outreach, opaque engagement metrics, and delayed campaign collaboration contracts.",
+      "Traditional habit trackers feel tedious and isolated, causing users to abandon daily routines within the first two weeks due to high logging friction.",
     solution:
-      "Built a centralized creator discovery and campaign management hub with verified portfolio profiles, direct messaging, and milestone-based project tracking.",
+      "Built a fast, distraction-free habit tracking platform with single-tap task completion, 7-day performance trend visualizations, and a social feed for peer accountability.",
     architecture: [
-      "Creator Portal: Responsive React client providing profile discovery and campaign application flows.",
-      "API Middleware: Node.js/Express API layer authenticating creators and managing campaign records.",
-      "Document Store: MongoDB database modeling multi-tenant creator profiles, tags, and deliverable logs.",
+      "Daily Check-In UI: Next.js client renders instant-response habit toggles and streak counters.",
+      "Analytics Engine: Aggregates rolling 7-day completion rates into visual performance trend charts.",
+      "Task & Routine Store: PostgreSQL models recurring schedules, task priorities, and streak history.",
+      "Social Feed: Real-time activity stream sharing milestone completions across connected profiles.",
     ],
     challenges: [
-      "Structuring flexible schemas for diverse creator specialties across video, design, and audio.",
-      "Implementing role-based access controls for brand managers and independent creators.",
+      "Designing timezone-safe streak calculation so daily rollovers stay accurate across user locales.",
+      "Keeping the check-in interaction under a single tap to minimize daily user friction.",
     ],
     results: [
-      "Functional full-stack prototype with complete brand and creator onboarding flows.",
-      "Verified repository at github.com/anshpatoliya27/Creatixo.",
+      "Deployed live in production on custom domain riseloop.site.",
+      "Unified habit check-ins, task management, 7-day trend analytics, and social feed.",
     ],
     learnings:
-      "Marketplaces require symmetrical value propositions: reducing discovery friction for buyers while providing workflow tooling for sellers.",
+      "Reducing daily logging to one tap while surfacing immediate 7-day visual momentum drives consistent habit retention.",
   },
 
   // 8. MORE PROJECTS: Fruit Freshness AI
