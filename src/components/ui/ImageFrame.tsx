@@ -29,28 +29,28 @@ export default function ImageFrame({
   };
 
   return (
-    <div className={`rounded-2xl border border-white/[0.1] bg-[#11101E] overflow-hidden shadow-2xl ${className}`}>
-      {/* Top Browser / Window Bar */}
-      <div className="flex items-center justify-between px-4 py-2.5 bg-[#171628] border-b border-white/[0.06] select-none text-xs">
+    <div className={`rounded-xl border border-zinc-800 bg-[#111114] overflow-hidden ${className}`}>
+      {/* Minimal Hairline Frame Bar */}
+      <div className="flex items-center justify-between px-3.5 py-2 bg-[#16161A] border-b border-zinc-800/80 select-none text-xs">
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]/80 inline-block"></span>
-          <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]/80 inline-block"></span>
-          <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]/80 inline-block"></span>
+          <span className="w-2 h-2 rounded-full bg-zinc-700 inline-block"></span>
+          <span className="w-2 h-2 rounded-full bg-zinc-700 inline-block"></span>
+          <span className="w-2 h-2 rounded-full bg-zinc-700 inline-block"></span>
         </div>
 
         {url ? (
-          <div className="px-3 py-0.5 rounded-md bg-[#0D0C17] border border-white/[0.06] text-[#8E8EA8] font-mono text-xs max-w-[220px] truncate">
+          <div className="text-zinc-400 font-mono text-xs max-w-[240px] truncate">
             {url}
           </div>
         ) : (
-          <span className="text-[#8E8EA8] font-mono text-xs">{title}</span>
+          <span className="text-zinc-400 font-mono text-xs">{title}</span>
         )}
 
-        <div className="w-10"></div>
+        <div className="w-8"></div>
       </div>
 
       {/* Frame Canvas / Content */}
-      <div className={`relative w-full overflow-hidden bg-[#0D0C17] ${getAspectClass()}`}>
+      <div className={`relative w-full overflow-hidden bg-[#09090B] ${getAspectClass()}`}>
         {children}
       </div>
     </div>

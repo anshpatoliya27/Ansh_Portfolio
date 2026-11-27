@@ -24,45 +24,34 @@ export default function Section({
   className = "",
   children,
 }: SectionProps) {
-  const getVariantStyles = () => {
-    switch (variant) {
-      case "surface":
-        return "bg-[#100F1A]/70 border-y border-white/[0.04]";
-      case "glow-indigo":
-        return "bg-[#0A0A0F] bg-glow-indigo relative";
-      case "glow-cyan":
-        return "bg-[#0A0A0F] bg-glow-cyan relative";
-      case "grid":
-        return "bg-[#0A0A0F] bg-grid-subtle relative";
-      default:
-        return "bg-[#0A0A0F]";
-    }
-  };
+  const surfaceStyle =
+    variant === "surface"
+      ? "bg-[#0D0D10] border-y border-zinc-900"
+      : "bg-[#09090B]";
 
   return (
-    <section id={id} className={`py-24 sm:py-28 w-full ${getVariantStyles()} ${className}`}>
+    <section id={id} className={`py-20 sm:py-24 w-full ${surfaceStyle} ${className}`}>
       <motion.div
-        initial={{ opacity: 0, y: 22 }}
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
         className={`max-w-6xl mx-auto px-6 ${containerClassName}`}
       >
         {(eyebrow || title || description) && (
-          <div className="max-w-3xl mb-14 sm:mb-16">
+          <div className="max-w-2xl mb-12 sm:mb-14">
             {eyebrow && (
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7C5CFF]/10 border border-[#7C5CFF]/20 text-[#A78BFA] text-xs font-mono uppercase tracking-widest mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#7C5CFF] animate-pulse"></span>
-                <span>{eyebrow}</span>
-              </div>
+              <p className="text-xs font-mono uppercase tracking-widest text-zinc-400 mb-2.5">
+                {eyebrow}
+              </p>
             )}
             {title && (
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight font-space-grotesk mb-4 leading-[1.12]">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-zinc-50 tracking-tight font-space-grotesk mb-3 leading-[1.15]">
                 {title}
               </h2>
             )}
             {description && (
-              <p className="text-base sm:text-lg text-[#B0B0C4] font-light leading-relaxed">
+              <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
                 {description}
               </p>
             )}
